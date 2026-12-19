@@ -1,0 +1,500 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Үйлөнүү үлпөт тоюна чакыруу</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root{
+ --gold:#bd9958;
+ --darkgold:#806337;
+ --cream:#fffaf0;
+ --green:#174b38;
+ --text:#5d4b37;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f6eee1;
+ color:var(--text);
+ font-family:'Cormorant Garamond',serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+#intro{
+ position:fixed;inset:0;z-index:20;
+ background:linear-gradient(135deg,#fffdf8,#eadcc6);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.door-frame{
+ position:absolute;inset:3%;
+ border:5px double var(--gold);
+ border-radius:180px 180px 12px 12px;
+ box-shadow:inset 0 0 35px #c5a36a55,0 0 25px #92734433;
+}
+.door{
+ position:absolute;top:3%;bottom:3%;width:50%;
+ background:
+ radial-gradient(ellipse at center,#fffdf7 0%,#f4ead8 75%,#d8c29b 100%);
+ border:7px double #c2a16a;
+ box-shadow:inset 0 0 30px #ad8a4c44;
+ transition:transform 2.8s cubic-bezier(.7,0,.2,1);
+}
+.door.left{left:3%;border-radius:170px 12px 12px 12px;transform-origin:left}
+.door.right{right:3%;border-radius:12px 170px 12px 12px;transform-origin:right}
+.door:after{
+ content:"";position:absolute;inset:18px;
+ border:2px solid #c5a56e;border-radius:inherit;
+}
+.door.open.left{transform:perspective(1000px) rotateY(-105deg)}
+.door.open.right{transform:perspective(1000px) rotateY(105deg)}
+.door-knob{
+ position:absolute;top:52%;width:13px;height:13px;
+ background:radial-gradient(circle at 30% 30%,#fff5bf,#98733d);
+ border-radius:50%;box-shadow:0 0 9px #a77c38;
+}
+.left .door-knob{right:15px}.right .door-knob{left:15px}
+#intro-content{
+ z-index:2;text-align:center;padding:20px;
+}
+.intro-title{font-family:'Great Vibes',cursive;color:var(--darkgold);font-size:clamp(35px,8vw,60px)}
+.intro-sub{letter-spacing:4px;text-transform:uppercase;font-size:13px}
+#gift{
+ display:none;position:fixed;inset:0;z-index:21;
+ background:radial-gradient(circle,#fffaf0,#e9dbc4);
+ align-items:center;justify-content:center;flex-direction:column;
+}
+.gift-box{
+ position:relative;width:min(270px,70vw);height:190px;
+ background:linear-gradient(110deg,#0d392b,#236348,#0c392b);
+ border:2px solid #c9a35c;
+ box-shadow:0 18px 35px #493b2650;
+}
+.gift-box:before{
+ content:"";position:absolute;left:45%;width:30px;height:100%;
+ background:linear-gradient(90deg,#bd9958,#f4dca0,#a77d38);
+}
+.gift-box:after{
+ content:"";position:absolute;top:42%;height:28px;width:100%;
+ background:linear-gradient(#e7c77f,#a47a39,#e7c77f);
+}
+.gift-lid{
+ position:absolute;z-index:2;left:-5%;top:-35px;width:110%;height:48px;
+ background:linear-gradient(110deg,#174b38,#286b4d,#123d2e);
+ border:2px solid #cba45e;
+ transform-origin:left bottom;
+ transition:transform 1.8s ease;
+}
+.gift-lid:after{
+ content:"";position:absolute;left:43%;top:-29px;width:45px;height:35px;
+ border:7px solid #d6b36d;border-radius:50%;
+}
+.gift-box.open .gift-lid{transform:translateY(-85px) rotate(-18deg)}
+.gift-note{font-family:'Great Vibes',cursive;color:var(--darkgold);font-size:36px;margin-top:55px}
+.gold-btn{
+ background:linear-gradient(120deg,#8b6937,#e7c981,#9d773e);
+ border:1px solid #fff0c8;color:white;
+ padding:13px 28px;border-radius:30px;
+ letter-spacing:2px;font-size:14px;
+ box-shadow:0 5px 15px #8b693755;
+}
+#site{display:none;min-height:100vh}
+.hero{
+ min-height:100vh;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:45px 20px;
+ background:
+ radial-gradient(ellipse at top,#fff 0%,transparent 55%),
+ linear-gradient(140deg,#fffaf1,#eee0ca);
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #c5a46c;border-radius:50%;
+ opacity:.35;
+}
+.hero:before{top:-120px;left:-90px}
+.hero:after{bottom:-130px;right:-90px}
+.hero-inner{max-width:650px;position:relative;z-index:1}
+.moon{font-size:40px;color:var(--gold);margin-bottom:15px}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:12px}
+.script{font-family:'Great Vibes',cursive;color:var(--darkgold)}
+.hero h1{font-size:clamp(42px,10vw,76px);font-weight:400;line-height:1.05;margin:20px 0}
+.hero p{font-size:21px;line-height:1.5}
+.ornament{color:var(--gold);font-size:25px;letter-spacing:9px;margin:20px}
+.section{
+ padding:75px 20px;text-align:center;
+ background:linear-gradient(180deg,#fffaf2,#f4eadb);
+}
+.section:nth-child(even){background:#fffdf8}
+.section h2{font-size:38px;font-weight:400;margin:8px 0;color:var(--darkgold)}
+.section .script{font-size:43px}
+.names{
+ display:flex;align-items:center;justify-content:center;
+ flex-wrap:wrap;gap:12px;margin:28px 0;
+ font-size:clamp(32px,7vw,54px);
+ color:#775c38;
+}
+.names .amp{font-family:'Great Vibes';font-size:48px;color:var(--gold)}
+.photo{
+ width:min(280px,80vw);height:330px;object-fit:cover;
+ border:7px solid white;outline:1px solid #c6a46a;
+ box-shadow:0 12px 30px #6c513522;
+}
+.photo.empty{
+ display:flex;align-items:center;justify-content:center;
+ margin:25px auto;background:#eee3d2;color:#987b51;
+ font-size:18px;
+}
+.details{
+ max-width:500px;margin:30px auto;padding:30px 20px;
+ border:1px solid #c7a56c;outline:1px solid #c7a56c;
+ outline-offset:6px;background:#fffdf8;
+}
+.detail-row{padding:15px;border-bottom:1px solid #e7d9c2}
+.detail-row:last-child{border:0}
+.detail-label{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#9b7c4c}
+.detail-value{font-size:27px;margin-top:7px}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.countdown div{background:#fff;border:1px solid #d5bd91;padding:12px;min-width:65px}
+.countdown strong{display:block;font-size:27px;color:var(--darkgold)}
+.countdown span{font-size:12px}
+.map-link{color:#8a693b;text-decoration:underline;font-size:20px}
+.footer{padding:60px 20px;text-align:center;background:#174b38;color:#f8e8c5}
+.footer .script{font-size:48px;color:#e4c78c}
+#admin{
+ display:none;position:fixed;inset:0;z-index:40;
+ background:#fffaf2;overflow:auto;padding:25px 18px;
+}
+.admin-box{max-width:550px;margin:auto}
+.admin-box h2{color:#806337}
+.admin-box label{display:block;margin-top:16px}
+.admin-box input{
+ width:100%;padding:12px;margin-top:5px;
+ border:1px solid #cbb58e;border-radius:8px;background:white;color:#473b2b;
+}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.admin-actions button{flex:1}
+.close-btn{background:#6d665c}
+#music-control{
+ position:fixed;right:17px;bottom:17px;z-index:15;
+ border:1px solid #c3a16a;border-radius:50%;
+ width:48px;height:48px;background:#fffaf0;color:#8b6937;
+ font-size:20px;box-shadow:0 3px 12px #0002;
+}
+#admin-open{
+ position:fixed;left:12px;bottom:14px;z-index:15;
+ background:#fffaf0dd;color:#806337;border:1px solid #c7a56c;
+ padding:7px 12px;border-radius:20px;font-size:12px;
+}
+.particle{
+ position:fixed;z-index:5;pointer-events:none;
+ color:#d5b36c;animation:fall linear infinite;
+}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0);opacity:0}
+ 15%{opacity:.9}to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:480px){
+ .section{padding:58px 17px}
+ .hero p{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+ <div class="door-frame"></div>
+ <div class="door left"><span class="door-knob"></span></div>
+ <div class="door right"><span class="door-knob"></span></div>
+ <div id="intro-content">
+  <div class="intro-title">Сиздерди чакырабыз</div>
+  <div class="intro-sub">Үйлөнүү үлпөт тоюна</div>
+ </div>
+</div>
+
+<div id="gift">
+ <div class="gift-box" id="gift-box"><div class="gift-lid"></div></div>
+ <div class="gift-note">Сиз үчүн өзгөчө чакыруу</div>
+ <button class="gold-btn" id="open-invitation">ЧАКЫРУУНУ АЧУУ</button>
+</div>
+
+<div id="site">
+ <header class="hero">
+  <div class="hero-inner">
+   <div class="moon">☾</div>
+   <div class="eyebrow">Бисмиллахир Рахманир Рахим</div>
+   <div class="ornament">✧ ❧ ✧</div>
+   <p>Урматтуу коноктор!</p>
+   <h1 class="script">Сиздерди үйлөнүү үлпөт<br>тоюбузга чакырабыз</h1>
+   <p>Бул өзгөчө күнүбүздүн кубанычын биз менен бөлүшүңүздөр.</p>
+   <div class="ornament">❧ ✦ ❧</div>
+   <button class="gold-btn" onclick="document.getElementById('couple').scrollIntoView({behavior:'smooth'})">ЧАКЫРУУНУ ОКУУ</button>
+  </div>
+ </header>
+
+ <section class="section" id="couple">
+  <div class="script">Биздин кубанычыбыз</div>
+  <h2>Эки жүрөк — бир тагдыр</h2>
+  <div class="ornament">✧ ❀ ✧</div>
+  <div class="names">
+   <span id="bride-name">Келиндин аты</span>
+   <span class="amp">&</span>
+   <span id="groom-name">Күйөө баланын аты</span>
+  </div>
+  <img id="couple-photo" class="photo" alt="Жубайлардын сүрөтү" style="display:none">
+  <p>Жаңы жашообуздун башталышында сиздерди жаныбыздан көрүү биз үчүн чоң бакыт.</p>
+ </section>
+
+ <section class="section">
+  <div class="script">Save the date</div>
+  <h2>Той күнү</h2>
+  <div class="ornament">✧ ❧ ✧</div>
+  <div class="details">
+   <div class="detail-row">
+    <div class="detail-label">Күнү</div>
+    <div class="detail-value" id="wedding-date">15 август 2027</div>
+   </div>
+   <div class="detail-row">
+    <div class="detail-label">Башталышы</div>
+    <div class="detail-value" id="wedding-time">18:00</div>
+   </div>
+   <div class="detail-row">
+    <div class="detail-label">Дареги</div>
+    <div class="detail-value" id="venue-name">Бишкек шаары</div>
+    <p id="venue-address"></p>
+    <a id="map-link" class="map-link" href="#" target="_blank" style="display:none">Картадан көрүү</a>
+   </div>
+  </div>
+  <div class="script">Бул күндү биз менен бирге тосуңуздар</div>
+  <div class="countdown" id="countdown">
+   <div><strong id="days">0</strong><span>КҮН</span></div>
+   <div><strong id="hours">0</strong><span>СААТ</span></div>
+   <div><strong id="minutes">0</strong><span>МҮНӨТ</span></div>
+   <div><strong id="seconds">0</strong><span>СЕКУНД</span></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="script">Сиздерди күтөбүз</div>
+  <h2>Ак тилек менен</h2>
+  <div class="ornament">❀ ✧ ❀</div>
+  <p style="font-size:22px">Келгениңиздер биздин майрамыбызды ого бетер көрктөндүрөт.</p>
+ </section>
+
+ <footer class="footer">
+  <div class="script">Ыраазычылык менен</div>
+  <p id="footer-names">Келин & Күйөө бала</p>
+  <div>☾ ✧ ❧ ✧ ☽</div>
+ </footer>
+</div>
+
+<button id="music-control" onclick="toggleMusic()" style="display:none">♫</button>
+<button id="admin-open" onclick="openAdmin()" style="display:none">⚙ Жөндөөлөр</button>
+<audio id="music" loop></audio>
+
+<div id="admin">
+ <div class="admin-box">
+  <h2>Сайтты башкаруу</h2>
+  <p>Төмөнкү маалыматтарды толтуруп, сактаңыз.</p>
+
+  <label>Келиндин аты
+   <input id="edit-bride" placeholder="Келиндин аты">
+  </label>
+  <label>Күйөө баланын аты
+   <input id="edit-groom" placeholder="Күйөө баланын аты">
+  </label>
+  <label>Тойдун датасы
+   <input id="edit-date" type="date">
+  </label>
+  <label>Тойдун убактысы
+   <input id="edit-time" type="time">
+  </label>
+  <label>Ресторандын же тойкананын аталышы
+   <input id="edit-venue" placeholder="Тойкананын аты">
+  </label>
+  <label>Толук дареги
+   <input id="edit-address" placeholder="Бишкек шаары, ...">
+  </label>
+  <label>Google Maps шилтемеси
+   <input id="edit-map" placeholder="https://maps.google.com/...">
+  </label>
+  <label>Жубайлардын сүрөтү
+   <input id="edit-photo" type="file" accept="image/*">
+  </label>
+  <label>Той музыкасы
+   <input id="edit-music" type="file" accept="audio/*">
+  </label>
+  <div class="admin-actions">
+   <button class="gold-btn" onclick="saveSettings()">САКТОО</button>
+   <button class="gold-btn close-btn" onclick="closeAdmin()">ЖАБУУ</button>
+  </div>
+  <p style="font-size:14px;color:#806337">
+   Эскертүү: сүрөт жана музыка ушул түзмөктүн браузеринде гана колдонулат.
+  </p>
+ </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let settings = {
+ bride:"Келиндин аты",
+ groom:"Күйөө баланын аты",
+ date:"2027-08-15",
+ time:"18:00",
+ venue:"Бишкек шаары",
+ address:"",
+ map:"",
+ photo:"",
+ music:""
+};
+
+function loadSettings(){
+ try{
+  const saved=localStorage.getItem("weddingSettings");
+  if(saved) settings={...settings,...JSON.parse(saved)};
+ }catch(e){}
+ applySettings();
+}
+
+function applySettings(){
+ $("bride-name").textContent=settings.bride;
+ $("groom-name").textContent=settings.groom;
+ $("footer-names").textContent=settings.bride+" & "+settings.groom;
+ $("wedding-date").textContent=formatDate(settings.date);
+ $("wedding-time").textContent=settings.time || "18:00";
+ $("venue-name").textContent=settings.venue || "Бишкек шаары";
+ $("venue-address").textContent=settings.address || "";
+ if(settings.map){
+  $("map-link").href=settings.map;
+  $("map-link").style.display="inline-block";
+ }
+ if(settings.photo){
+  $("couple-photo").src=settings.photo;
+  $("couple-photo").style.display="block";
+ }
+ if(settings.music){
+  $("music").src=settings.music;
+ }
+}
+
+function formatDate(value){
+ if(!value)return "15 август 2027";
+ const d=new Date(value+"T12:00:00");
+ return d.toLocaleDateString("ky-KG",{day:"numeric",month:"long",year:"numeric"});
+}
+
+function openAdmin(){
+ $("edit-bride").value=settings.bride;
+ $("edit-groom").value=settings.groom;
+ $("edit-date").value=settings.date;
+ $("edit-time").value=settings.time;
+ $("edit-venue").value=settings.venue;
+ $("edit-address").value=settings.address;
+ $("edit-map").value=settings.map;
+ $("admin").style.display="block";
+}
+function closeAdmin(){$("admin").style.display="none"}
+
+function saveSettings(){
+ settings.bride=$("edit-bride").value || "Келиндин аты";
+ settings.groom=$("edit-groom").value || "Күйөө баланын аты";
+ settings.date=$("edit-date").value || "2027-08-15";
+ settings.time=$("edit-time").value || "18:00";
+ settings.venue=$("edit-venue").value || "Бишкек шаары";
+ settings.address=$("edit-address").value;
+ settings.map=$("edit-map").value;
+
+ const photoFile=$("edit-photo").files[0];
+ const musicFile=$("edit-music").files[0];
+
+ const saveFiles=async()=>{
+  if(photoFile) settings.photo=await fileToData(photoFile);
+  if(musicFile) settings.music=await fileToData(musicFile);
+  try{
+   localStorage.setItem("weddingSettings",JSON.stringify(settings));
+   applySettings();
+   closeAdmin();
+   alert("Маалыматтар сакталды!");
+  }catch(e){
+   alert("Файл өтө чоң болуп жатат. Кичирээк сүрөт же музыка тандаңыз.");
+  }
+ };
+ saveFiles();
+}
+
+function fileToData(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+function toggleMusic(){
+ const m=$("music");
+ if(!m.src){alert("Адегенде жөндөөлөрдөн музыка жүктөңүз.");return}
+ if(m.paused){m.play();$("music-control").textContent="♫"}
+ else{m.pause();$("music-control").textContent="♪"}
+}
+
+function updateCountdown(){
+ const target=new Date((settings.date||"2027-08-15")+"T"+(settings.time||"18:00")+":00").getTime();
+ let diff=target-Date.now();
+ if(diff<0)diff=0;
+ $("days").textContent=Math.floor(diff/86400000);
+ $("hours").textContent=Math.floor(diff%86400000/3600000);
+ $("minutes").textContent=Math.floor(diff%3600000/60000);
+ $("seconds").textContent=Math.floor(diff%60000/1000);
+}
+setInterval(updateCountdown,1000);
+
+function particles(){
+ const symbols=["✦","✧","❈","•","✧"];
+ for(let i=0;i<24;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(7+Math.random()*12)+"s";
+  p.style.animationDelay=(-Math.random()*15)+"s";
+  p.style.fontSize=(10+Math.random()*15)+"px";
+  document.body.appendChild(p);
+ }
+}
+
+window.addEventListener("load",()=>{
+ loadSettings();
+ updateCountdown();
+ particles();
+
+ setTimeout(()=>{
+  document.querySelectorAll(".door").forEach(d=>d.classList.add("open"));
+ },900);
+
+ setTimeout(()=>{
+  $("intro").style.display="none";
+  $("gift").style.display="flex";
+ },3900);
+
+ setTimeout(()=>{
+  $("gift-box").classList.add("open");
+ },4900);
+});
+
+$("open-invitation").addEventListener("click",()=>{
+ $("gift").style.display="none";
+ $("site").style.display="block";
+ $("music-control").style.display="block";
+ $("admin-open").style.display="block";
+ window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
